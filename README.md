@@ -2,9 +2,28 @@
 
 **Play now: https://princekushw.github.io/MathsToons/**
 
-Maths games you can play in the browser, chapter by chapter. No install, works on phones and laptops.
+MathsToons is a free maths game for school children. Roll a line of marbles through a village at sunset, a beach, a park, a palace, a city at night and a snowy evening, and find the number that fits the pattern at every gate. It runs in the browser on phones and laptops, with nothing to install and no account.
 
-Now playable: Class 6, Patterns (6 levels).
+## How to play
+
+1. Look at the wall and work out how many marbles are missing.
+2. Tap the pouch with that number before the clock runs out.
+3. A mistake costs a star, and you can try again straight away. Stars open the next level.
+
+## What is in it now
+
+Class 6, Patterns, in 6 levels:
+
+| Level | What you practise |
+|---|---|
+| Triangle gates | 1 + 2 + 3 + 4 and so on: triangular numbers |
+| Square gates | 1 + 3 + 5 + 7 and so on: odd numbers that build squares |
+| Team up | two triangular numbers that make a square |
+| Hexagon gates | 1 + 6 + 12 + 18 and so on: hexagon numbers |
+| Laser web | counting the lines that join every pair of lamps |
+| Snowflake maker | 3, 12, 48, 192: four times as many each step |
+
+More chapters are on the way.
 
 ## Run it
 
