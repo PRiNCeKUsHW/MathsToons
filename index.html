@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MathsToons: maths you can play</title>
+<meta name="description" content="Free maths games for school, chapter by chapter. Plays in the browser on phone or laptop.">
+<meta name="theme-color" content="#143a9c">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" as="image" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=43">
+</head>
+<body>
+
+<section class="screen" id="splash" aria-label="MathsToons">
+  <canvas id="splash-canvas" aria-hidden="true"></canvas>
+  <h1 class="sr-only">MathsToons: where numbers come alive</h1>
+  <button class="btn btn-main" id="splash-play" hidden>Play</button>
+</section>
+
+<div id="cast" aria-hidden="true"></div>
+<p class="bubble" id="say" aria-hidden="true" hidden></p>
+
+<section class="screen" id="classes" hidden>
+  <h2 class="classes-title">Which class are you in?</h2>
+  <div class="class-row" id="class-row"></div>
+</section>
+
+<section class="screen screen-scroll" id="map" hidden>
+  <header class="bar">
+    <button class="icon-btn" id="map-back" aria-label="Back"></button>
+    <h2 id="map-title"></h2>
+    <button class="icon-btn js-mute" aria-label="Sound"></button>
+  </header>
+  <div class="run" id="run"></div>
+</section>
+
+<section class="screen" id="play" hidden>
+  <canvas id="world-canvas" aria-hidden="true"></canvas>
+  <canvas id="play-canvas"></canvas>
+  <header class="bar bar-play">
+    <button class="icon-btn" id="play-back" aria-label="Leave level"></button>
+    <div class="pips" id="pips" role="img"></div>
+    <div class="bar-right">
+      <div class="clock" id="clock" role="timer" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20.5"/><circle class="left" cx="24" cy="24" r="20.5" pathLength="100"/></svg><b id="clock-num"></b></div>
+      <button class="icon-btn" id="play-full" aria-label="Full screen" hidden></button>
+      <button class="icon-btn js-mute" aria-label="Sound"></button>
+    </div>
+  </header>
+  <p class="equation" id="equation" aria-live="polite"></p>
+  <div class="hint" id="hint" hidden>
+    <div id="hint-bulb"></div>
+    <p class="toast" id="toast" aria-live="polite"></p>
+  </div>
+  <p class="loading" id="loading" role="status" hidden>Getting the marbles ready</p>
+  <div class="oops" id="oops" hidden>
+    <div class="oops-char" id="oops-char"></div>
+    <div>
+      <h2 id="oops-title"></h2>
+      <p id="oops-text" aria-live="assertive"></p>
+      <button class="btn btn-main" id="oops-again">Try again</button>
+    </div>
+  </div>
+  <div class="ask" id="ask" hidden>
+    <p id="ask-text"></p>
+    <div class="ask-options" id="ask-options"></div>
+  </div>
+</section>
+
+<dialog id="result" aria-labelledby="result-title">
+  <div class="result-char" id="result-char"></div>
+  <div class="stars" id="stars" role="img"></div>
+  <h2 id="result-title"></h2>
+  <p class="result-equation" id="result-equation"></p>
+  <p class="result-time" id="result-time"></p>
+  <p id="result-why"></p>
+  <p class="result-goal" id="result-goal"></p>
+  <div class="result-actions">
+    <button class="btn btn-main" id="result-next">Next level</button>
+    <button class="btn" id="result-again">Play again</button>
+  </div>
+</dialog>
+
+<noscript>Please turn on JavaScript to play.</noscript>
+<script src="js/data.js?v=43"></script>
+<script src="js/core.js?v=43"></script>
+<script src="js/sound.js?v=43"></script>
+<script src="js/characters-data.js?v=43"></script>
+<script src="js/characters.js?v=43"></script>
+<script src="js/splash.js?v=43"></script>
+<script src="js/world.js?v=43"></script>
+<script src="js/games/squad.js?v=43"></script>
+<script src="js/games/laser.js?v=43"></script>
+<script src="js/games/snowflake.js?v=43"></script>
+<script src="js/app.js?v=43"></script>
+<script src="js/sounds/fx.js?v=43" defer></script>
+<script src="js/sounds/voices.js?v=43" defer></script>
+</body>
+</html>
