@@ -1,5 +1,7 @@
 # MathsToons
 
+**Play now: https://princekushw.github.io/MathsToons/**
+
 Maths games you can play in the browser, chapter by chapter. No install, works on phones and laptops.
 
 Now playable: Class 6, Patterns (6 levels).
