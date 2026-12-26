@@ -6,8 +6,8 @@ MathsToons is a free maths game for school children. Roll a line of marbles thro
 
 ## How to play
 
-1. Look at the wall and work out how many marbles are missing.
-2. Tap the pouch with that number before the clock runs out.
+1. Each level asks a question in its own place: marbles missing from a wall, stars to join, a key that fits a lock.
+2. Tap or draw your answer before the clock runs out.
 3. A mistake costs a star, and you can try again straight away. Stars open the next level.
 
 ## What is in it now
@@ -23,7 +23,14 @@ Class 6, Patterns, in 6 levels:
 | Laser web | counting the lines that join every pair of lamps |
 | Snowflake maker | 3, 12, 48, 192: four times as many each step |
 
-More chapters are on the way.
+Class 6, Lines and angles, 2 levels so far:
+
+| Level | What you practise |
+|---|---|
+| Star lines | line segments, rays and lines, and how they are named |
+| Angle keys | comparing angles, and why longer arms do not make an angle bigger |
+
+More levels and chapters are on the way.
 
 ## Run it
 
@@ -49,4 +56,4 @@ These sounds are cut from free recordings (CC0) on freesound.org:
 
 ## Add a level
 
-Add it to `js/data.js`. Each game lives in `js/games/`.
+Add it to `js/data.js`. Each game lives in `js/games/`. Levels marked `front` are drawn straight from the front with `js/stage.js`, so every angle on the screen is true.

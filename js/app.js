@@ -21,8 +21,15 @@
   const starCount = (c, ch) => (ch.levels || []).reduce((s, l) => s + MT.save.stars(key(c, ch, l)), 0);
   const chapterOpen = (c, i) => ALL || i === 0 || (!!c.chapters[i - 1].levels && starCount(c, c.chapters[i - 1]) >= c.chapters[i - 1].starsToPass);
   const go = h => { location.hash = h; };
-  let up = "#/", play = null, star3 = null, world, turn = 0;
+  let up = "#/", play = null, star3 = null, room = null, stage = null, turn = 0;
   const helper = new MT.Character("bulb"); $("hint-bulb").append(helper.el);
+
+  /* maths signs in a text: {seg AB} {ray AB} {line AB} {ang AOB} */
+  const SIGN = { seg: "line segment ", ray: "ray ", line: "line ", ang: "angle " };
+  function rich(e, t) {
+    e.textContent = ""; String(t).split(/(\{\w+ \w+\})/).forEach(p => { const m = p.match(/^\{(\w+) (\w+)\}$/); if (!m) { e.append(p); return; }
+      const s = document.createElement("span"); s.className = "sign " + m[1]; s.setAttribute("role", "img"); s.setAttribute("aria-label", SIGN[m[1]] + m[2].split("").join(" ")); s.innerHTML = (m[1] === "ang" ? '<svg viewBox="0 0 16 14" aria-hidden="true"><path d="M12.500 1.800 2.500 12h12" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>' : m[1] === "line" ? "<i></i>" : "") + m[2]; e.append(s); });
+  }
 
   /* ---- classes ---- */
   MT.classes.forEach(c => {
@@ -64,15 +71,20 @@
   const waiting = {};
   const script = file => waiting[file] || (waiting[file] = new Promise((ok, bad) => { const s = document.createElement("script"); s.src = file + VER; s.onload = ok; s.onerror = () => { delete waiting[file]; s.remove(); bad(Error("no " + file)); }; document.head.append(s); }));
   const fetchPlace = name => script("js/places/" + name + ".js");
+  const fetchGame = l => Promise.all([MT.games[l.game] || script("js/games/" + l.game + ".js"), !l.front || MT.Stage || script("js/stage.js")]);
 
   /* ---- play ---- */
   async function startLevel(c, ch, i) {
     const level = ch.levels[i], canvas = $("play-canvas"), mine = ++turn; let mistakes = 0, toastTimer = 0, thinking = 0, oopsKid = null, oopsGo = null;
     up = "#/" + c.id + "/" + ch.id; ["ask", "hint", "oops", "clock", "equation"].forEach(id => { $(id).hidden = true; }); $("equation").textContent = ""; $("pips").innerHTML = "";
-    if (!world) { world = /[?&]flat\b/.test(location.search) ? null : MT.World($("world-canvas")); if (!world) { await script("js/flat.js").catch(() => {}); world = MT.FlatWorld(canvas); } else world.back = () => { world = null; render(); }; }
-    const wait = setTimeout(() => { $("loading").hidden = false; }, 250);
-    try { await fetchPlace(level.place); await world.place(MT.places[level.place]); } catch (e) { clearTimeout(wait); if (mine === turn) { $("loading").hidden = false; $("loading").textContent = "This place did not load. Check the internet and open the level again."; } return; }
-    clearTimeout(wait); $("loading").hidden = true; if (mine !== turn) return; MT.air(MT.places[level.place]); MT.say("start");
+    $("loading").textContent = level.front ? "Getting the place ready" : "Getting the marbles ready"; const wait = setTimeout(() => { $("loading").hidden = false; }, 250); let world;
+    try {
+      await fetchGame(level);
+      if (level.front) world = stage || (stage = MT.Stage());
+      else { if (!room) { room = /[?&]flat\b/.test(location.search) ? null : MT.World($("world-canvas")); if (!room) { await script("js/flat.js").catch(() => {}); room = MT.FlatWorld(canvas); } else room.back = () => { room = null; render(); }; } world = room; }
+      await fetchPlace(level.place); await world.place(MT.places[level.place]);
+    } catch (e) { clearTimeout(wait); if (mine === turn) { $("loading").hidden = false; $("loading").textContent = "This place did not load. Check the internet and open the level again."; } return; }
+    clearTimeout(wait); $("loading").hidden = true; if (mine !== turn) return; $("world-canvas").hidden = !!level.front; $("play").classList.toggle("front", !!level.front); MT.air(MT.places[level.place]); MT.say("start");
     const first = MT.fit(canvas);
     /* the clock for one question; stop() says how much of the time was used (0 to 1) */
     const clock = { left: 0, total: 1, on: false, get part() { return 1 - clock.left / clock.total; },
@@ -81,37 +93,42 @@
       show() { const n = Math.ceil(clock.left), p = Math.round(100 * clock.part); if (n !== clock.n) { clock.n = n; $("clock-num").textContent = n; $("clock").classList.toggle("low", n <= 5); } if (p !== clock.p) { clock.p = p; $("clock").querySelector(".left").style.strokeDashoffset = p; } },
       update(dt) { if (!clock.on) return; clock.left -= dt; thinking += dt; if (clock.left <= 5 && !clock.said) { clock.said = true; MT.say("hurry"); } if (clock.left <= 0) { clock.left = 0; clock.stop(); (clock.late || game.late)(); } else clock.show(); } };
     const host = { W: first.W, H: first.H, sound: MT.sound, roll: MT.roll, world, clock, say: MT.say,
-      eq(t) { $("equation").textContent = t; $("equation").hidden = !t; },
+      eq(t) { rich($("equation"), t); $("equation").hidden = !t; },
       /* what went wrong, and a button to try the same question again */
       oops(title, text, go, late) {
         host.toast(""); const who = MT.say(late ? "late" : "oops"); oopsKid = new MT.Character(who); oopsKid.pose("shrug").mood("curious"); $("oops-char").replaceChildren(oopsKid.el); MT.cast.add(oopsKid);
-        $("oops-title").textContent = title; $("oops-text").textContent = text; oopsGo = () => { if (!oopsGo) return; oopsGo = null; $("oops").hidden = true; MT.cast.drop(oopsKid); MT.sound("tap"); $("oops-again").blur(); go(); }; $("oops-again").onclick = () => oopsGo && oopsGo(); $("oops").hidden = false; if (matchMedia("(hover: hover)").matches) $("oops-again").focus({ focusVisible: false });
+        $("oops-title").textContent = title; rich($("oops-text"), text); oopsGo = () => { if (!oopsGo) return; oopsGo = null; $("oops").hidden = true; MT.cast.drop(oopsKid); MT.sound("tap"); $("oops-again").blur(); go(); }; $("oops-again").onclick = () => oopsGo && oopsGo(); $("oops").hidden = false; if (matchMedia("(hover: hover)").matches) $("oops-again").focus({ focusVisible: false });
       },
       pips(n, now) { $("pips").innerHTML = Array.from({ length: n }, (_, k) => '<i class="' + (k < now ? "on" : k === now ? "now" : "") + '"></i>').join(""); $("pips").setAttribute("aria-label", "Step " + Math.min(now + 1, n) + " of " + n); },
       toast(t, bad, ms) {
-        clearTimeout(toastTimer); const e = $("hint"), hide = () => { e.hidden = true; MT.cast.drop(helper); }; hide(); $("toast").textContent = t || ""; if (!t) return;
+        clearTimeout(toastTimer); const e = $("hint"), hide = () => { e.hidden = true; MT.cast.drop(helper); }; hide(); rich($("toast"), t || ""); if (!t) return;
         $("toast").className = "toast" + (bad ? " bad" : ""); helper.pose(bad ? "think" : "point").mood(bad ? "hmm" : "happy").hop(); void e.offsetWidth; e.hidden = false; MT.cast.add(helper); if (ms) toastTimer = setTimeout(hide, ms);
       },
       mistake() { mistakes++; },
-      ask(q, options, right, hint, ok, secs) {
-        host.toast(""); clock.start(secs, () => { mistakes++; $("ask").hidden = true; MT.sound("wrong"); host.oops("Time's up!", "Have one more go.", () => host.ask(q, options, right, hint, ok, secs), true); }); $("ask-text").textContent = q; $("ask-options").innerHTML = ""; $("ask").hidden = false;
-        options.forEach(v => { const b = document.createElement("button"); b.className = "btn btn-main"; b.textContent = v;
-          b.onclick = () => { if (v === right) { const used = clock.stop(); MT.sound("right"); MT.say(used < .4 ? "fast" : "good"); $("ask").hidden = true; ok(); } else { mistakes++; MT.sound("wrong"); MT.say("oops"); b.disabled = true; b.className = "btn no"; $("ask-text").textContent = "Oops! " + hint(v); } }; $("ask-options").append(b); });
-      },
+      /* a question with answers to choose from; hint(v) says why v is wrong */
+      ask(q, options, right, hint, ok, secs) { panel(q, options, v => v === right ? "" : hint(v), ok, secs, true); },
+      /* a question that is answered by hand: set something, then press the one button. check() gives nothing when it is right, or what is wrong */
+      task(q, label, check, ok, secs) { panel(q, [label], check, ok, secs); },
       win(eq) {
         const n = mistakes === 0 ? 3 : mistakes < 3 ? 2 : 1, last = i === ch.levels.length - 1, before = starCount(c, ch); MT.save.setStars(key(c, ch, level), n); host.toast("");
-        const secs = Math.max(1, Math.round(thinking)), fresh = MT.save.setBest(key(c, ch, level), secs), best = MT.save.best(key(c, ch, level)); $("result-time").textContent = "Your time: " + secs + " s. " + (fresh ? "New best time!" : best < secs ? "Best time: " + best + " s." : ""); if (!last) fetchPlace(ch.levels[i + 1].place).catch(() => {});
+        const secs = Math.max(1, Math.round(thinking)), fresh = MT.save.setBest(key(c, ch, level), secs), best = MT.save.best(key(c, ch, level)); $("result-time").textContent = "Your time: " + secs + " s. " + (fresh ? "New best time!" : best < secs ? "Best time: " + best + " s." : ""); if (!last) { fetchPlace(ch.levels[i + 1].place).catch(() => {}); fetchGame(ch.levels[i + 1]).catch(() => {}); }
         $("stars").innerHTML = stars(n); $("stars").setAttribute("aria-label", n + " of 3 stars"); $("result-title").textContent = ["", "You did it!", "Well played!", "Perfect!"][n];
         const got = starCount(c, ch), need = ch.starsToPass - got, after = c.chapters[c.chapters.indexOf(ch) + 1];
         const opened = before < ch.starsToPass && need <= 0 && after ? (after.levels ? after.title + " is open now!" : "That is enough stars for the next chapter. It is coming soon.") : "";
-        $("result-goal").textContent = (n < 3 ? "Play again with no mistakes for 3 stars. " : "") + (need > 0 ? need + (need === 1 ? " more star" : " more stars") + " to open the next chapter." : opened);
+        $("result-goal").textContent = (n < 3 ? "Play again with no mistakes for 3 stars. " : "") + (need <= 0 ? opened : ch.levels.length * 3 < ch.starsToPass ? "More levels are on the way." : need + (need === 1 ? " more star" : " more stars") + " to open the next chapter.");
         const retry = n < 3 && last && need > 0; $("result-next").className = "btn" + (retry ? "" : " btn-main"); $("result-again").className = "btn" + (retry ? " btn-main" : "");
-        $("result-equation").textContent = eq; $("result-why").textContent = level.why; $("result-next").textContent = last ? "See the map" : "Next level";
+        rich($("result-equation"), eq); $("result-why").textContent = level.why; $("result-next").textContent = last ? "See the map" : "Next level";
         $("result-next").onclick = () => { $("result").close(); go(last ? up : up + "/" + ch.levels[i + 1].id); }; $("result-again").onclick = () => { $("result").close(); render(); };
         cheer(n); $("result").showModal(); MT.roll(0); MT.sound("win"); MT.say(n === 3 ? "three" : "done");
       } };
+    function panel(q, options, check, ok, secs, once) {
+      host.toast(""); clock.start(secs, () => { mistakes++; $("ask").hidden = true; MT.sound("wrong"); host.oops("Time's up!", "Have one more go.", () => panel(q, options, check, ok, secs, once), true); });
+      const box = $("ask-options"); rich($("ask-text"), q); box.innerHTML = ""; box.classList.toggle("words", options.some(v => String(v).length > 4 && !/^\{/.test(v))); $("ask").hidden = false;
+      options.forEach(v => { const b = document.createElement("button"); b.className = "btn btn-main"; rich(b, v);
+        b.onclick = () => { const bad = check(v); if (!bad) { const used = clock.stop(); MT.sound("right"); MT.say(used < .4 ? "fast" : "good"); $("ask").hidden = true; ok(); } else { mistakes++; MT.sound("wrong"); MT.say("oops"); if (once) { b.disabled = true; b.className = "btn no"; } rich($("ask-text"), "Oops! " + bad); } }; box.append(b); });
+    }
     const game = MT.games[level.game](host, level); let last = performance.now(), raf = 0, slow = 0, seen = 0;
-    const paint = () => { const f = MT.fit(canvas); host.W = f.W; host.H = f.H; game.draw(f.g); };
+    const paint = () => { const f = MT.fit(canvas, world.front ? world.scale : 1); host.W = f.W; host.H = f.H; game.draw(f.g); };
     const tick = dt => { clock.update(dt); game.update(dt); };
     function loop(now) {
       const real = (now - last) / 1000, dt = U.clamp(real, 0, .05); last = now; host.W = canvas.clientWidth; host.H = canvas.clientHeight; for (let k = Math.max(1, Math.ceil(dt / .017)), j = 0; j < k; j++) tick(dt / k); paint(); raf = requestAnimationFrame(loop);

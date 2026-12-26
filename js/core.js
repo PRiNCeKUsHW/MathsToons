@@ -50,8 +50,8 @@
   MT.marble = (g, x, y, r, ci, eyes) => { if (r > .3) g.drawImage(sprite(ci % MT.COLORS.length, eyes), x - r, y - r, r * 2, r * 2); };
 
   /* ---- canvas sized for the real screen pixels ---- */
-  MT.fit = function (canvas) {
-    const d = Math.min(window.devicePixelRatio || 1, 2), W = canvas.clientWidth, H = canvas.clientHeight;
+  MT.fit = function (canvas, softer) {
+    const d = Math.min(window.devicePixelRatio || 1, 2) * (softer || 1), W = canvas.clientWidth, H = canvas.clientHeight;
     if (canvas.width !== Math.round(W * d) || canvas.height !== Math.round(H * d)) { canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); }
     const g = canvas.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0);
     return { g, W, H };

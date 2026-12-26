@@ -85,6 +85,13 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .eyes i { width: 36%; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; }
 .eyes i::after { content: ""; width: 48%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); transform: translate(var(--ex, 0), var(--ey, 0)); }
 
+/* Maths signs: a bar over two letters for a line segment, one arrow for a ray, two for a line */
+.sign { position: relative; display: inline-block; padding-top: .16em; margin-inline: .08em; line-height: 1; font-weight: 800; white-space: nowrap; }
+.sign.seg::before, .sign.ray::before, .sign.line::before { content: ""; position: absolute; left: -.05em; right: -.05em; top: .05em; height: .09em; border-radius: 1em; background: currentColor; }
+.sign.ray::after, .sign.line::after, .sign.line i { content: ""; position: absolute; right: -.05em; top: -.035em; width: .26em; height: .26em; border: solid currentColor; border-width: .09em .09em 0 0; border-radius: .03em; rotate: 45deg; }
+.sign.line i { right: auto; left: -.05em; rotate: -135deg; }
+.sign.ang { padding-top: 0; } .sign.ang svg { width: .74em; height: .65em; margin-right: .06em; vertical-align: -.02em; }
+
 /* Top bar */
 .bar { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 10px; padding: max(12px, env(safe-area-inset-top)) 14px 12px; }
 #map .bar { background: linear-gradient(#143282 70%, #14328200); }
@@ -135,6 +142,8 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .oops-char { flex: none; width: 92px; height: 130px; }
 .oops-char .char { height: 100%; }
 @keyframes rise { from { translate: -50% 40px; opacity: 0; } }
+.front .bar-play { pointer-events: none; } .front .bar-play button { pointer-events: auto; } /* a stroke may begin between the buttons */
+.toast, .ask p, .oops p { text-wrap: balance; }
 .pips { display: flex; justify-content: center; gap: 8px; }
 .pips i { width: 16px; height: 16px; border-radius: 50%; background: #0b1b47b0; }
 .pips i.on { background: var(--leaf); }
@@ -155,6 +164,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .ask p { font-weight: 700; font-size: clamp(1.2rem, 5vw, 1.6rem); line-height: 1.15; margin-bottom: 14px; }
 .ask-options { display: flex; justify-content: center; gap: 14px; }
 .ask-options .btn { min-width: 84px; min-height: 64px; font-size: 1.8rem; font-weight: 800; padding-inline: 16px; }
+.ask-options.words .btn { min-width: 72px; font-size: clamp(1.15rem, 5vw, 1.6rem); padding-inline: clamp(12px, 4vw, 26px); }
 .ask-options .btn.no { background: #8fa3d6; box-shadow: none; text-decoration: line-through; }
 
 /* Result */
