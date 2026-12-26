@@ -37,20 +37,18 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #9db2ea; }
 .btn-main:active { box-shadow: 0 1px 0 #c07c00; }
 
-/* The kids at the bottom of the screen and what they say */
+/* The kids at the bottom of the screen */
 #cast { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 #cast .char { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; visibility: hidden; will-change: transform; }
 .char svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.bubble {
-  position: fixed; z-index: 3; width: max-content; padding: 10px 20px 8px; border-radius: 24px; border: 4px solid #0f172a; background: #fff; color: #0f172a;
-  font-weight: 800; font-size: clamp(1.2rem, min(5.6vw, 5.2vh), 2.1rem); white-space: nowrap; line-height: 1.15; text-align: center; box-shadow: 0 7px 0 #2563eb; animation: pop .25s cubic-bezier(.3,1.6,.5,1) both; transform-origin: 80% 100%;
-}
-.bubble.from-tara { box-shadow: 0 7px 0 #ec4899; transform-origin: 20% 100%; }
-.bubble::after { content: ""; position: absolute; right: 74px; bottom: -22px; width: 26px; height: 22px; background: #0f172a; clip-path: polygon(0 0, 100% 0, 40% 100%); }
-.bubble::before { content: ""; position: absolute; z-index: 1; right: 79px; bottom: -13px; width: 17px; height: 17px; background: #fff; clip-path: polygon(0 0, 100% 0, 40% 100%); }
-.bubble.from-tara::after { right: auto; left: 74px; clip-path: polygon(0 0, 100% 0, 60% 100%); }
-.bubble.from-tara::before { right: auto; left: 79px; clip-path: polygon(0 0, 100% 0, 60% 100%); }
 
+/* The start screen: a night sky and a light that runs round the ring (from the first moment on, js/splash.js takes over the light), then the day */
+#splash { --y: 31%; --r: min(42vw, 24.5vh); --r: min(42vw, 24.5dvh); background: radial-gradient(circle max(74vw, 74vh) at 50% var(--y), #10286a, #0a1a4a 50%, #050d2c); }
+#splash:not(.ready)::before { content: ""; position: absolute; left: 50%; top: var(--y); width: calc(2.4 * var(--r)); height: calc(2.4 * var(--r)); translate: -50% -50%; background: url("../img/light.webp") center / 100% 100%; animation: lap .62s linear infinite; }
+@media (min-aspect-ratio: 115/100) { #splash { --y: 40%; --r: min(30vw, 32vh); --r: min(30vw, 32dvh); } }
+@keyframes lap { to { rotate: 1turn; } }
+#splash::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle max(74vw, 74vh) at 50% var(--y), #3478ee, #1b43a6 50%, #0b1f58); opacity: 0; transition: opacity .4s ease-in-out; }
+#splash.day::after { opacity: 1; }
 #splash-play {
   position: absolute; z-index: 4; left: 50%; top: var(--play-y, 80%); translate: -50% -50%;
   font-size: 1.75rem; min-height: min(72px, 17vh); min-width: 200px; border-radius: 36px;
@@ -207,4 +205,4 @@ dialog h2 { font-size: 2rem; margin: 6px 0 8px; }
   .stars svg { width: 60px; height: 60px; } .stars svg:nth-child(2) { width: 80px; height: 80px; }
 }
 @keyframes rise-side { from { translate: 0 40px; opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

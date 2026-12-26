@@ -69,37 +69,26 @@
     return { W, H, wide, ring: { x: W / 2, y: H * (wide ? .4 : .31), r: wide ? Math.min(W * .3, H * .32) : Math.min(W * .42, H * .245) } };
   };
   const SCENES = {
-    splash({ W, H, wide, ring }) {
-      const h = wide ? Math.min(H * .58, W * .3) : Math.min(H * .3, W * .62), x = wide ? Math.max(h * .37 + 6, W * .15) : W * .25;
-      return { tara: { x, y: 0, h }, boy: { x: W - x, y: 0, h }, bulb: { x: ring.x, y: H - ring.y - ring.r * .86, h: ring.r * 1.55 } };
-    },
-    classes({ W, H, wide }) {
-      const h = wide ? Math.min(H * .46, W * .2) : Math.min(H * .21, W * .5), x = wide ? Math.max(h * .37 + 6, W * .1) : W * .23;
-      return { tara: { x, y: 0, h }, boy: { x: W - x, y: 0, h }, bulb: { x: W / 2, y: 0, h } };
-    }
+    splash({ W, H, wide }) { const h = wide ? Math.min(H * .58, W * .3) : Math.min(H * .3, W * .62), x = wide ? Math.max(h * .37 + 6, W * .15) : W * .25; return { tara: { x, h }, boy: { x: W - x, h } }; },
+    classes({ W, H, wide }) { const h = wide ? Math.min(H * .46, W * .2) : Math.min(H * .21, W * .5), x = wide ? Math.max(h * .37 + 6, W * .1) : W * .23; return { tara: { x, h }, boy: { x: W - x, h } }; }
   };
-  const box = document.getElementById("cast"), say = document.getElementById("say"), all = {}, extra = new Set();
-  for (const who of ["tara", "boy", "bulb"]) { const ch = new MT.Character(who, who === "tara"); all[who] = { ch, on: false, x: null, y: 0, s: 0, vx: 0, vy: 0, vs: 0 }; box.append(ch.el); }
-  let scene = null, raf = 0, last = 0, t = 0, speaker = null;
+  const box = document.getElementById("cast"), all = {}, extra = new Set();
+  for (const who of ["tara", "boy"]) { const ch = new MT.Character(who, who === "tara"); all[who] = { ch, on: false, x: null, y: 0, vx: 0, vy: 0 }; box.append(ch.el); }
+  let scene = null, raf = 0, last = 0, t = 0;
 
   function frame(now) {
     const dt = Math.min((now - last) / 1000 || 0, .033); last = now; t += dt; let busy = extra.size > 0;
-    const alive = scene || Object.values(all).some(a => a.on || a.shown), st = alive && MT.stage(), P = alive && SCENES[scene || "classes"](st);
+    const alive = scene || Object.values(all).some(a => a.on || a.shown), P = alive && SCENES[scene || "classes"](MT.stage());
     if (alive) for (const who in all) {
-      const a = all[who], p = P[who], pop = who === "bulb", goalY = a.on || pop ? p.y : -p.h * 1.15, goalS = pop ? (a.on ? 1 : 0) : 1;
-      if (a.x === null) { a.x = p.x; a.y = pop ? p.y : -p.h * 1.15; a.h = p.h; a.s = goalS === 1 && !pop ? 1 : 0; }
+      const a = all[who], p = P[who], goalY = a.on ? 0 : -p.h * 1.15;
+      if (a.x === null) { a.x = p.x; a.y = -p.h * 1.15; a.h = p.h; }
       const spring = (v, val, goal, k, c) => { a[v] += ((goal - a[val]) * k - a[v] * c) * dt; a[val] += a[v] * dt; };
-      if (MT.calm) { a.x = p.x; a.y = goalY; a.s = goalS; a.h = p.h; }
-      else { spring("vx", "x", p.x, 90, 15); spring("vy", "y", goalY, a.on ? 130 : 70, a.on ? 14 : 16); spring("vs", "s", goalS, pop && !a.on ? 260 : 190, pop && !a.on ? 32 : 15); a.h += (p.h - a.h) * (1 - Math.exp(-dt * 9)); }
-      const seen = pop ? a.s > .02 : a.y > -p.h * 1.1; a.ch.el.style.visibility = seen ? "visible" : "hidden"; a.shown = seen; if (!seen && !a.on) continue;
+      if (MT.calm) { a.x = p.x; a.y = goalY; a.h = p.h; }
+      else { spring("vx", "x", p.x, 90, 15); spring("vy", "y", goalY, a.on ? 130 : 70, a.on ? 14 : 16); a.h += (p.h - a.h) * (1 - Math.exp(-dt * 9)); }
+      const seen = a.y > -p.h * 1.1; a.ch.el.style.visibility = seen ? "visible" : "hidden"; a.shown = seen; if (!seen && !a.on) continue;
       busy = true; const w = p.h * 5 / 7; if (a.px !== p.h) { a.px = p.h; a.ch.el.style.height = p.h + "px"; a.ch.el.style.width = w + "px"; }
       a.ch.tick(t, dt);
-      const up = a.y + a.ch.lift(t) * p.h - (pop ? 0 : p.h * .012);
-      a.ch.el.style.transform = "translate(" + (a.x - w / 2).toFixed(1) + "px," + (-up).toFixed(1) + "px) scale(" + Math.max(0, a.s * a.h / p.h).toFixed(3) + ")";
-    }
-    if (alive && speaker) { // the speech bubble stays above the one who talks
-      const p = P[speaker], w = p.h * 5 / 7, left = speaker === "tara", edge = Math.max(10, st.wide ? p.x - w / 2 : 10), far = st.W - p.x - w / 2;
-      say.style.left = left ? edge + "px" : ""; say.style.right = left ? "" : Math.max(10, st.wide ? far : 10) + "px"; say.style.bottom = p.h * 1.04 + 16 + "px"; say.style.maxWidth = st.wide ? st.W * .32 + "px" : st.W - 20 + "px";
+      a.ch.el.style.transform = "translate(" + (a.x - w / 2).toFixed(1) + "px," + (p.h * .012 - a.y - a.ch.lift(t) * p.h).toFixed(1) + "px) scale(" + (a.h / p.h).toFixed(3) + ")";
     }
     extra.forEach(c => { c.tick(t, dt); const l = c.lift(t); c.el.style.transform = l ? "translateY(" + (-l * c.el.clientHeight).toFixed(1) + "px)" : ""; });
     raf = busy || scene ? requestAnimationFrame(frame) : 0;
@@ -108,13 +97,10 @@
   window.addEventListener("pointermove", e => MT.cast.look(e.clientX, e.clientY));
 
   MT.cast = {
-    tara: all.tara.ch, boy: all.boy.ch, bulb: all.bulb.ch,
+    tara: all.tara.ch, boy: all.boy.ch,
     /** Which scene the stage is in, and who is on it. No scene: everyone leaves. */
-    scene(name, who) { scene = name; for (const k in all) all[k].on = !!name && who.includes(k); if (!name) MT.cast.say(null); wake(); },
-    enter(k) { all[k].on = true; wake(); }, leave(k) { all[k].on = false; wake(); },
+    scene(name, who) { scene = name; for (const k in all) all[k].on = !!name && who.includes(k); wake(); },
     look(x, y) { for (const k in all) if (all[k].on) all[k].ch.lookAt(x, y); extra.forEach(c => c.lookAt(x, y)); },
-    say(who, text) { if (speaker) all[speaker].ch.talking = false; speaker = who; say.hidden = true; if (!who) return; all[who].ch.talking = true; all[who].ch.hop(); say.textContent = text; say.className = "bubble from-" + who; void say.offsetWidth; say.hidden = false; wake(); },
-    hush() { if (speaker) all[speaker].ch.talking = false; },
     add(c) { extra.add(c); wake(); }, drop(c) { extra.delete(c); }
   };
 })();

@@ -152,6 +152,8 @@
   $("result").addEventListener("cancel", () => go(up));
   if (document.fullscreenEnabled) { const b = $("play-full"), show = () => { const on = !!document.fullscreenElement; b.innerHTML = svg(on ? "small" : "full"); b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); }; b.hidden = false; show(); document.addEventListener("fullscreenchange", show); b.onclick = () => { b.blur(); if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }; }
 
-  const intro = MT.splash($("splash-canvas"), () => { $("splash-play").hidden = false; if (matchMedia("(hover: hover)").matches) $("splash-play").focus({ focusVisible: false }); });
+  const sounds = () => ["fx", "voices"].forEach(f => script("js/sounds/" + f + ".js").catch(() => {})); // after the logo, so that they do not hold it up on a slow network
+  const intro = MT.splash($("splash-canvas"), () => { sounds(); $("splash-play").hidden = false; if (matchMedia("(hover: hover)").matches) $("splash-play").focus({ focusVisible: false }); });
+  intro.loaded.then(sounds);
   $("splash-play").onclick = () => { intro.stop(); MT.sound("pick"); window.addEventListener("hashchange", render); render(); };
 })();
