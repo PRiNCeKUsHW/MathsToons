@@ -146,8 +146,9 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .toast, .ask p, .oops p { text-wrap: balance; }
 .pips { display: flex; justify-content: center; gap: 8px; }
 .pips i { width: 16px; height: 16px; border-radius: 50%; background: #0b1b47b0; }
-.pips i.on { background: var(--leaf); }
-.pips i.now { background: var(--marigold); }
+.front .pips i { background: #ffffff47; } /* the places of the front levels are dark */
+.pips i.on, .front .pips i.on { background: var(--leaf); }
+.pips i.now, .front .pips i.now { background: var(--marigold); }
 .equation {
   position: absolute; left: 50%; translate: -50% 0; top: calc(max(12px, env(safe-area-inset-top)) + 62px); width: max-content; max-width: 94vw; padding: 5px 20px 2px; border-radius: 99px; background: #0b1b47b0; pointer-events: none;
   text-align: center; font-weight: 800; font-size: clamp(1.4rem, 6.4vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums;

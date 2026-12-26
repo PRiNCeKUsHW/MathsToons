@@ -140,6 +140,7 @@ MT.games.stars = function (host) {
       if (phase === "pick") { if (type === "down") choose(x, y); return; } if (phase !== "draw") return;
       if (type === "down") { const i = meet(x, y, 44); stroke = { x0: x, y0: y, x, y, first: i, met: i < 0 ? [] : [i] }; made = null; if (i >= 0) host.sound("fill", 0); }
       else if (type === "move" && stroke) { const n = Math.max(1, Math.ceil(Math.hypot(x - stroke.x, y - stroke.y) / 14)), fx = stroke.x, fy = stroke.y; for (let k = 1; k <= n; k++) { const i = meet(U.lerp(fx, x, k / n), U.lerp(fy, y, k / n), 34); if (i >= 0 && !stroke.met.includes(i)) { stroke.met.push(i); host.sound("fill", stroke.met.length * 2); } } stroke.x = x; stroke.y = y; }
+      else if (type === "cancel") stroke = null;
       else if (type === "up" && stroke) { stroke.x = x; stroke.y = y; finish(); }
     },
     key() {}, late, stop() { dead = true; },

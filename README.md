@@ -2,7 +2,7 @@
 
 **Play now: https://princekushw.github.io/MathsToons/**
 
-MathsToons is a free maths game for school children. Roll a line of marbles through a village at sunset, a beach, a park, a palace, a city at night and a snowy evening, and find the number that fits the pattern at every gate. It runs in the browser on phones and laptops, with nothing to install and no account.
+MathsToons is a free maths game for school children. Roll a line of marbles through a village at sunset, a beach, a park, a palace, a city at night and a snowy evening, and find the number that fits the pattern at every gate. Then learn about angles: join stars, turn a lighthouse and fill a stained-glass window with light. It runs in the browser on phones and laptops, with nothing to install and no account.
 
 ## How to play
 
@@ -23,14 +23,18 @@ Class 6, Patterns, in 6 levels:
 | Laser web | counting the lines that join every pair of lamps |
 | Snowflake maker | 3, 12, 48, 192: four times as many each step |
 
-Class 6, Lines and angles, 2 levels so far:
+Class 6, Lines and angles, in 6 levels:
 
 | Level | What you practise |
 |---|---|
 | Star lines | line segments, rays and lines, and how they are named |
 | Angle keys | comparing angles, and why longer arms do not make an angle bigger |
+| Marble run | acute, right, obtuse, straight and reflex angles |
+| Lighthouse | turning a light to an angle given in degrees |
+| Sky dial | reading a protractor with two scales, from either side |
+| Sun window | finding a missing angle: 90° in a corner, 180° on a line, 360° all the way round |
 
-More levels and chapters are on the way.
+More chapters are on the way.
 
 ## Run it
 

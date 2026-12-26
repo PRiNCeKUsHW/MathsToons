@@ -23,7 +23,15 @@ MT.classes = [
       { id: "stars", game: "stars", place: "desert", front: true, title: "Star lines",
         why: "A line segment has two ends, a ray has one, and a line has none." },
       { id: "keys", game: "keys", place: "vault", front: true, title: "Angle keys",
-        why: "The size of an angle is the turn between its arms. Longer arms do not make it bigger." }
+        why: "The size of an angle is the turn between its arms. Longer arms do not make it bigger." },
+      { id: "run", game: "marblerun", place: "workshop", front: true, title: "Marble run",
+        why: "Acute is less than 90 degrees, right is 90, obtuse is between 90 and 180, straight is 180 and reflex is more." },
+      { id: "light", game: "lighthouse", place: "sea", front: true, title: "Lighthouse",
+        why: "Angles are measured in degrees. A right angle is 90 of them, half a turn 180 and a full turn 360." },
+      { id: "dial", game: "skydial", place: "observatory", front: true, title: "Sky dial",
+        why: "Put one arm on 0 and count up along that row. If no arm is on 0, subtract the two numbers." },
+      { id: "glass", game: "sunwindow", place: "hall", front: true, title: "Sun window",
+        why: "Angles that share a corner add up: 90 degrees make a right angle, 180 a straight line, 360 a full turn." }
     ] },
     { id: 3, title: "Number puzzles" },
     { id: 4, title: "Charts and data" },

@@ -129,6 +129,7 @@ MT.games.keys = function (host) {
     pointer(type, x, y) {
       if (type === "down") { if (phase !== "pick" || busy) return; const G = geo(), k = keys.find(j => { const d = G.dish(j.i); return j.at === "tray" && !j.out && Math.hypot(d.x - x, d.y - y) < G.dr * 1.12; }); if (k) { hold = { k, x, y, x0: x, y0: y, dx: x - k.x, dy: y - k.y, far: false }; host.sound("tap"); } }
       else if (type === "move" && hold) { hold.x = x; hold.y = y; if (!hold.far && Math.hypot(x - hold.x0, y - hold.y0) > 9) { hold.far = true; hold.k.at = "hold"; } }
+      else if (type === "cancel" && hold) { const k = hold.k; hold = null; k.at = "tray"; send(k, rest(k), .25, () => {}); }
       else if (type === "up" && hold) { const k = hold.k, G = geo(), far = hold.far; hold = null; if (!far || Math.hypot(x - G.cx, y - G.cy) < G.r * 1.3) choose(k); else { k.at = "tray"; send(k, rest(k), .25, () => {}); } }
     },
     key() {}, late, stop() { dead = true; },

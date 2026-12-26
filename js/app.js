@@ -83,7 +83,7 @@
       if (level.front) world = stage || (stage = MT.Stage());
       else { if (!room) { room = /[?&]flat\b/.test(location.search) ? null : MT.World($("world-canvas")); if (!room) { await script("js/flat.js").catch(() => {}); room = MT.FlatWorld(canvas); } else room.back = () => { room = null; render(); }; } world = room; }
       await fetchPlace(level.place); await world.place(MT.places[level.place]);
-    } catch (e) { clearTimeout(wait); if (mine === turn) { $("loading").hidden = false; $("loading").textContent = "This place did not load. Check the internet and open the level again."; } return; }
+    } catch (e) { clearTimeout(wait); if (mine === turn) { const f = MT.fit(canvas); f.g.clearRect(0, 0, f.W, f.H); $("world-canvas").hidden = true; $("loading").hidden = false; $("loading").textContent = "This place did not load. Check the internet and open the level again."; } return; }
     clearTimeout(wait); $("loading").hidden = true; if (mine !== turn) return; $("world-canvas").hidden = !!level.front; $("play").classList.toggle("front", !!level.front); MT.air(MT.places[level.place]); MT.say("start");
     const first = MT.fit(canvas);
     /* the clock for one question; stop() says how much of the time was used (0 to 1) */
@@ -137,9 +137,9 @@
     }
     const xy = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.x, e.clientY - r.y]; };
     canvas.onpointerdown = e => { try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* synthetic event */ } game.pointer("down", ...xy(e)); };
-    canvas.onpointermove = e => game.pointer("move", ...xy(e)); canvas.onpointerup = e => game.pointer("up", ...xy(e)); canvas.onpointercancel = canvas.onpointerup;
+    canvas.onpointermove = e => game.pointer("move", ...xy(e)); canvas.onpointerup = e => game.pointer("up", ...xy(e)); canvas.onpointercancel = e => level.front ? game.pointer("cancel", 0, 0) : canvas.onpointerup(e); // a call or a gesture of the phone broke the stroke off: that is no answer
     raf = requestAnimationFrame(loop);
-    play = { game, host, step(s) { for (let t = 0; t < s; t += 1 / 60) tick(1 / 60); paint(); }, again() { if (oopsGo) oopsGo(); }, stop() { game.stop(); cancelAnimationFrame(raf); clearTimeout(toastTimer); MT.roll(0); if (oopsKid) MT.cast.drop(oopsKid); } }; MT.now = play;
+    play = { game, host, step(s) { for (let t = 0; t < s; t += 1 / 60) tick(1 / 60); paint(); }, again() { if (oopsGo) oopsGo(); }, stop() { game.stop(); canvas.onpointerdown = canvas.onpointermove = canvas.onpointerup = canvas.onpointercancel = null; cancelAnimationFrame(raf); clearTimeout(toastTimer); MT.roll(0); if (oopsKid) MT.cast.drop(oopsKid); } }; MT.now = play;
   }
   window.addEventListener("keydown", e => {
     if ($("play").hidden || $("result").open || e.target.closest("button")) return;
