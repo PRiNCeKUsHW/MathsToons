@@ -40,6 +40,11 @@
     corner(g, x, y, r, from, rgb, a, w) { const p = P.at(x, y, r, from), q = P.at(x, y, r, from + 90), m = P.at(x, y, r * 1.4142, from + 45); g.save(); g.lineJoin = "round"; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(m.x, m.y); g.lineTo(q.x, q.y); for (const [k, b] of [[3, .2], [1, 1]]) { g.lineWidth = (w || 4) * k; g.strokeStyle = "rgba(" + rgb + "," + b * a + ")"; g.stroke(); } g.restore(); },
     /* words on a picture: a dark edge keeps them readable on any ground */
     tag(g, s, x, y, size, c, edge) { g.font = "800 " + size + "px " + MT.FONT; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = size * .30; g.strokeStyle = edge || "rgba(6,12,34,.62)"; g.strokeText(s, x, y + size * .06); g.fillStyle = c || "#fff"; g.fillText(s, x, y + size * .06); },
+    /* a box with round corners: only the path */
+    round(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); else g.rect(x, y, w, h); },
+    /* a dark plate with light on its upper edge, to put numbers on */
+    plate(g, x, y, w, h, r, a) { const f = g.createLinearGradient(0, y, 0, y + h); f.addColorStop(0, "rgba(22,34,72," + a + ")"); f.addColorStop(1, "rgba(7,13,36," + a + ")"); g.fillStyle = "rgba(0,0,0,.22)"; P.round(g, x + 1, y + 5, w, h, r); g.fill(); g.fillStyle = f; P.round(g, x, y, w, h, r); g.fill(); g.lineWidth = 1.5; g.strokeStyle = "rgba(190,212,255,.20)"; g.stroke(); },
+    num: n => String(n).replace(/(\d)(?=(\d{3})+$)/g, "$1,"),
     /* fills the screen; ax, ay (0 to 1) say which part stays when something has to be cut off */
     cover(g, im, W, H, ax, ay, zoom) { const k = Math.max(W / im.width, H / im.height) * (zoom || 1), w = im.width * k, h = im.height * k, x = (W - w) * (ax === undefined ? .5 : ax), y = (H - h) * (ay === undefined ? .5 : ay); g.drawImage(im, x, y, w, h); return { x, y, k, w, h }; },
     /* the part of the screen that no bar covers; low: room kept for the question */

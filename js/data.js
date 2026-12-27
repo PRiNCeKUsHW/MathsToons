@@ -47,7 +47,20 @@ MT.classes = [
       { id: "race21", game: "race21", place: "river", front: true, title: "Race to 21",
         why: "Land on 1, 5, 9, 13 and 17. From there the other player can never reach 21, but you always can." }
     ] },
-    { id: 4, title: "Charts and data" },
+    { id: 4, title: "Charts and data", starsToPass: 12, levels: [
+      { id: "traffic", game: "traffic", place: "crossing", front: true, title: "Traffic count",
+        why: "One mark for each thing you see, and every fifth mark crosses the other four. Then you can count in fives." },
+      { id: "shoes", game: "shoes", place: "shoeshop", front: true, title: "Shoe shop",
+        why: "Put numbers in order and they start to talk: the smallest, the largest and the one that comes most often." },
+      { id: "kites", game: "kites", place: "rooftop", front: true, title: "Kite market",
+        why: "In a picture chart one picture stands for many things. The key tells you how many." },
+      { id: "skyline", game: "skyline", place: "nightcity", front: true, title: "Night skyline",
+        why: "In a bar graph the height shows the number. All bars start at 0 and are equally wide." },
+      { id: "tigers", game: "tigers", place: "forest", front: true, title: "Tiger watch",
+        why: "A graph is only as good as its numbers. Check every bar against the table." },
+      { id: "peaks", game: "peaks", place: "summit", front: true, title: "Honest peaks",
+        why: "A picture can fool you. Look for the same width, a scale that starts at 0 and the right height." }
+    ] },
     { id: 5, title: "Factors and primes" },
     { id: 6, title: "Perimeter and area" },
     { id: 7, title: "Fractions" },

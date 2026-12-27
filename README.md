@@ -45,6 +45,17 @@ Class 6, Number puzzles, in 6 levels:
 | Harbour crane | adding big numbers in your head to reach an exact total |
 | Race to 21 | a game of adding 1, 2 or 3 against a robot, and how to always win |
 
+Class 6, Charts and data, in 6 levels:
+
+| Level | What you practise |
+|---|---|
+| Traffic count | tally marks in bundles of five, reading them and comparing |
+| Shoe shop | ordering data, the most frequent value, and a frequency table with a missing number |
+| Kite market | picture charts with a key, half pictures, and choosing a good key |
+| Night skyline | building and reading bar graphs, and choosing a scale |
+| Tiger watch | checking a bar graph against its table and putting wrong bars right |
+| Honest peaks | spotting pictures that mislead: a scale that does not start at 0, a wider shape, a wrong height |
+
 More chapters are on the way.
 
 ## Run it
