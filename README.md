@@ -34,6 +34,17 @@ Class 6, Lines and angles, in 6 levels:
 | Sky dial | reading a protractor with two scales, from either side |
 | Sun window | finding a missing angle: 90° in a corner, 180° on a line, 360° all the way round |
 
+Class 6, Number puzzles, in 6 levels:
+
+| Level | What you practise |
+|---|---|
+| Beacon towers | comparing 3 and 4-digit numbers with their neighbours, in rows and in a grid |
+| Mountain train | finding and reading numbers on a number line |
+| Mirror lake | palindromes, mirror times, and turning a number round to add it |
+| The 6174 machine | biggest minus smallest number from four digits, and the number 6174 |
+| Harbour crane | adding big numbers in your head to reach an exact total |
+| Race to 21 | a game of adding 1, 2 or 3 against a robot, and how to always win |
+
 More chapters are on the way.
 
 ## Run it

@@ -33,7 +33,20 @@ MT.classes = [
       { id: "glass", game: "sunwindow", place: "hall", front: true, title: "Sun window",
         why: "Angles that share a corner add up: 90 degrees make a right angle, 180 a straight line, 360 a full turn." }
     ] },
-    { id: 3, title: "Number puzzles" },
+    { id: 3, title: "Number puzzles", starsToPass: 12, levels: [
+      { id: "towers", game: "towers", place: "castle", front: true, title: "Beacon towers",
+        why: "A fire burns where a number beats every neighbour. The biggest number of all always burns." },
+      { id: "train", game: "train", place: "railway", front: true, title: "Mountain train",
+        why: "Find the two marks a number lies between, then see how far along it is." },
+      { id: "mirror", game: "mirror", place: "lake", front: true, title: "Mirror lake",
+        why: "A number that reads the same from both ends is called a palindrome. Turn a number round and add: you often get one." },
+      { id: "k6174", game: "k6174", place: "machine", front: true, title: "The 6174 machine",
+        why: "Take four digits, not all the same. Biggest minus smallest, again and again, always ends at 6174. D. R. Kaprekar found this in 1949." },
+      { id: "crane", game: "crane", place: "harbour", front: true, title: "Harbour crane",
+        why: "To reach a big number, start with the biggest part and fill up what is missing." },
+      { id: "race21", game: "race21", place: "river", front: true, title: "Race to 21",
+        why: "Land on 1, 5, 9, 13 and 17. From there the other player can never reach 21, but you always can." }
+    ] },
     { id: 4, title: "Charts and data" },
     { id: 5, title: "Factors and primes" },
     { id: 6, title: "Perimeter and area" },

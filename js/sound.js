@@ -58,7 +58,7 @@
       const t = ac.currentTime, from = t + (WAIT[kind] || 0), to = from + bufs[name].duration;
       if (talk && talk.to > t) { talk.g.gain.setTargetAtTime(0, t, .03); talk.s.stop(t + .15); }
       talk = play(name, 1.3, 1, from - t, master); talk.to = to;
-      bus.gain.cancelScheduledValues(t); bus.gain.setTargetAtTime(.45, from - .05, .05); bus.gain.setTargetAtTime(1, to, .25); // everything else steps back for a moment
+      bus.gain.cancelScheduledValues(t); bus.gain.setTargetAtTime(.45, Math.max(0, from - .05), .05); bus.gain.setTargetAtTime(1, to, .25); // everything else steps back for a moment
     }
     return name.split("_")[0];
   };
