@@ -8,7 +8,7 @@ MathsToons is a free maths game for school children. Roll a line of marbles thro
 
 1. Each level asks a question in its own place: marbles missing from a wall, stars to join, a key that fits a lock.
 2. Tap or draw your answer before the clock runs out.
-3. A mistake costs a star, and you can try again straight away. Stars open the next level.
+3. A mistake costs a star, and you can try again straight away. Every level is open, so play them in any order.
 
 ## What is in it now
 
@@ -75,7 +75,7 @@ It is plain HTML, CSS and JavaScript with no build step. Open `index.html`, or s
 
     python -m http.server 8124
 
-Add `?all` to the address to open every level for testing.
+Every level is open for now. Set `MT.locks` to `true` in `js/data.js` to make stars open the next level and chapter again; `?all` in the address then opens everything for testing.
 
 ## Sounds
 

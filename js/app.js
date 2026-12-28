@@ -5,7 +5,7 @@
    #/6/1/sq    play a level
    Add ?all to the address to open every level (for testing). */
 (function () {
-  const VER = (document.currentScript.src.match(/\?.*/) || [""])[0], U = MT.util, $ = id => document.getElementById(id), ALL = /[?&]all\b/.test(location.search);
+  const VER = (document.currentScript.src.match(/\?.*/) || [""])[0], U = MT.util, $ = id => document.getElementById(id), ALL = !MT.locks || /[?&]all\b/.test(location.search);
   const ICON = {
     back: '<path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
     lock: '<path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="3" fill="currentColor"/>',
@@ -113,8 +113,8 @@
         const n = mistakes === 0 ? 3 : mistakes < 3 ? 2 : 1, last = i === ch.levels.length - 1, before = starCount(c, ch); MT.save.setStars(key(c, ch, level), n); host.toast("");
         const secs = Math.max(1, Math.round(thinking)), fresh = MT.save.setBest(key(c, ch, level), secs), best = MT.save.best(key(c, ch, level)); $("result-time").textContent = "Your time: " + secs + " s. " + (fresh ? "New best time!" : best < secs ? "Best time: " + best + " s." : ""); if (!last) { fetchPlace(ch.levels[i + 1].place).catch(() => {}); fetchGame(ch.levels[i + 1]).catch(() => {}); }
         $("stars").innerHTML = stars(n); $("stars").setAttribute("aria-label", n + " of 3 stars"); $("result-title").textContent = ["", "You did it!", "Well played!", "Perfect!"][n];
-        const got = starCount(c, ch), need = ch.starsToPass - got, after = c.chapters[c.chapters.indexOf(ch) + 1];
-        const opened = before < ch.starsToPass && need <= 0 && after ? (after.levels ? after.title + " is open now!" : "That is enough stars for the next chapter. It is coming soon.") : "";
+        const got = starCount(c, ch), need = ALL ? 0 : ch.starsToPass - got, after = c.chapters[c.chapters.indexOf(ch) + 1];
+        const opened = !ALL && before < ch.starsToPass && need <= 0 && after ? (after.levels ? after.title + " is open now!" : "That is enough stars for the next chapter. It is coming soon.") : "";
         $("result-goal").textContent = (n < 3 ? "Play again with no mistakes for 3 stars. " : "") + (need <= 0 ? opened : ch.levels.length * 3 < ch.starsToPass ? "More levels are on the way." : need + (need === 1 ? " more star" : " more stars") + " to open the next chapter.");
         const retry = n < 3 && last && need > 0; $("result-next").className = "btn" + (retry ? "" : " btn-main"); $("result-again").className = "btn" + (retry ? " btn-main" : "");
         rich($("result-equation"), eq); $("result-why").textContent = level.why; $("result-next").textContent = last ? "See the map" : "Next level";

@@ -2,6 +2,7 @@
    starsToPass: stars needed in a chapter before the next chapter opens.
    front: the level is seen straight from the front (js/stage.js), so that its angles are true. */
 window.MT = { games: {}, places: {} };
+MT.locks = false; // true: stars open the next level and chapter. false: everything is open
 
 MT.classes = [
   { id: 6, open: true, chapters: [
