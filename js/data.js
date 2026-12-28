@@ -61,7 +61,20 @@ MT.classes = [
       { id: "peaks", game: "peaks", place: "summit", front: true, title: "Honest peaks",
         why: "A picture can fool you. Look for the same width, a scale that starts at 0 and the right height." }
     ] },
-    { id: 5, title: "Factors and primes" },
+    { id: 5, title: "Factors and primes", starsToPass: 12, levels: [
+      { id: "drums", game: "drums", place: "festival", front: true, title: "Festival drums",
+        why: "Numbers you reach by counting in 3s are multiples of 3. Where two such counts meet, you have a common multiple." },
+      { id: "frog", game: "frog", place: "pond", front: true, title: "Frog leap",
+        why: "A jump lands on a number when it divides that number exactly. Then it is a factor." },
+      { id: "cave", game: "cave", place: "cave", front: true, title: "Crystal cave",
+        why: "A prime number has exactly two factors: 1 and itself. All the others above 1 are products of primes." },
+      { id: "thread", game: "thread", place: "atelier", front: true, title: "Thread art",
+        why: "If two numbers share no factor other than 1, they are co-prime. Then the thread visits every peg." },
+      { id: "gems", game: "gems", place: "jeweller", front: true, title: "Gem cutter",
+        why: "However you cut a number, you always end with the same primes." },
+      { id: "bags", game: "bags", place: "airport", front: true, title: "Baggage belt",
+        why: "The last digits tell you a lot: one digit for 2, 5 and 10, two for 4, three for 8." }
+    ] },
     { id: 6, title: "Perimeter and area" },
     { id: 7, title: "Fractions" },
     { id: 8, title: "Drawing shapes" },

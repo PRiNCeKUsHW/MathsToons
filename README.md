@@ -56,6 +56,17 @@ Class 6, Charts and data, in 6 levels:
 | Tiger watch | checking a bar graph against its table and putting wrong bars right |
 | Honest peaks | spotting pictures that mislead: a scale that does not start at 0, a wider shape, a wrong height |
 
+Class 6, Factors and primes, in 6 levels:
+
+| Level | What you practise |
+|---|---|
+| Festival drums | multiples, and where two counts meet: common multiples |
+| Frog leap | factors, and jumps that reach two numbers: common factors |
+| Crystal cave | sorting out the primes up to 50, and prime twins |
+| Thread art | co-prime numbers, seen in a thread that visits every peg |
+| Gem cutter | cutting a number into its prime factors, and always getting the same ones |
+| Baggage belt | divisibility by 2, 4, 5, 8 and 10 from the last digits |
+
 More chapters are on the way.
 
 ## Run it

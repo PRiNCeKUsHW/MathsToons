@@ -1,0 +1,1 @@
+MT.places.airport = {"pictures": {"hall": "img/airport/hall.webp", "belt": "img/airport/belt.webp", "casea": "img/airport/casea.webp", "caseb": "img/airport/caseb.webp", "casec": "img/airport/casec.webp", "cased": "img/airport/cased.webp"}, "air": "sound/city.mp3", "airLen": 12};

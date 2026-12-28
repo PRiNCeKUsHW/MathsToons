@@ -5,6 +5,7 @@
   let ac = null, reader = null, master, bus, talk = null, air = null, want = null, rolling = null, rolled = 0, lastLine = "", lastClack = 0, lastFill = 0, beat = 0;
 
   function decode(text) {
+    if (text.endsWith(".mp3")) return Off ? fetch(text).then(r => { if (!r.ok) throw Error("no " + text); return r.arrayBuffer(); }).then(b => new Promise((ok, bad) => { reader = reader || new Off(1, 1, 44100); reader.decodeAudioData(b, ok, bad); })) : Promise.reject(); // a plain sound file
     const b = atob(text), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
     return new Promise((ok, bad) => { if (!Off) return bad(); reader = reader || new Off(1, 1, 44100); reader.decodeAudioData(a.buffer, ok, bad); });
   }
@@ -31,7 +32,15 @@
   }
 
   const STEPS = [1, 1.122, 1.26, 1.498, 1.682, 2, 2.245, 2.52]; // notes that always sound good together
+  /* a drum made of a falling tone and a short slap: 0 is the deep one, 1 the high one */
+  let slap = null;
+  function drum(i) {
+    const t = ac.currentTime, v = ac.createGain(), o = ac.createOscillator(), f = i ? 236 : 104; v.connect(bus); o.type = "sine"; o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + .045); o.frequency.exponentialRampToValueAtTime(f * .82, t + .5); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(i ? .62 : .95, t + .003); v.gain.exponentialRampToValueAtTime(.001, t + (i ? .32 : .62)); o.connect(v); o.start(t); o.stop(t + .7);
+    if (!slap) { slap = ac.createBuffer(1, ac.sampleRate * .06 | 0, ac.sampleRate); const d = slap.getChannelData(0); for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.exp(-k / d.length * 7); }
+    const s = ac.createBufferSource(), b = ac.createBiquadFilter(), w = ac.createGain(); s.buffer = slap; b.type = "bandpass"; b.frequency.value = i ? 2100 : 900; b.Q.value = .8; w.gain.value = i ? .55 : .42; s.connect(b); b.connect(w); w.connect(bus); s.start(t);
+  }
   const FX = {
+    drum,
     tap: () => play("tap", .55),
     pick: () => play("pick", .85),
     clack(i) { if (ac.currentTime - lastClack < .028) return; lastClack = ac.currentTime; play("clack" + (1 + i % 3), U.rand(.18, .46), U.rand(.9, 1.12)); },
